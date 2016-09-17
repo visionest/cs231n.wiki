@@ -13,7 +13,7 @@ import os
 os.chdir(theNoteBookDir)
 ```
 
-#### 경로 설정하는 정확한 코드는 사실은 다음과 같다.
+#### 위처럼 해도 동작은 하나 경로 설정하는 정확한 코드는 사실은 다음과 같다.
 ```source
 %%javascript
 var fname = document.body.attributes['data-notebook-name'].value
