@@ -3,8 +3,7 @@
 #### 별도의 셀에 아래 코드를 추가한다.
 ```source
 %%javascript
-var fname = document.body.attributes['data-notebook-name'].value
-var fpath = document.body.attributes['data-notebook-path'].value.replace(/^local/, '/root').replace(fname, '')
+var fpath = document.body.attributes['data-notebook-path'].value.replace(/^local/, '/root')
 IPython.notebook.kernel.execute("theNoteBookDir = '" + fpath + "'" );
 ```
 
