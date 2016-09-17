@@ -25,3 +25,7 @@ os.chdir(theNoteBookDir)
 * 위와 같이 스크립트를 실행하면 약 178M의 데이터를 다운로드 받는다. 
 * 다운받은 데이터셋에 대한 추가 설명은 아래 페이지를 참고하라
   * http://www.cs.toronto.edu/~kriz/cifar.html
+
+===
+### compute_distances_two_loops 함수 작성하기
+* ${WORKING_DIR}/cs231n/classifiers/k_nearest_neighbor.py 파일을 열어서 74번째 라인의 pass 대신 로직 구현해 넣기.
