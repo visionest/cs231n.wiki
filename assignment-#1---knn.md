@@ -4,7 +4,8 @@
 * 별도의 셀에 아래 코드를 추가한다.
 ```source
 %%javascript
-var fpath = document.body.attributes['data-notebook-path'].value.replace(/^local/, '/root')
+var fname = document.body.attributes['data-notebook-name'].value
+var fpath = document.body.attributes['data-notebook-path'].value.replace(/^local/, '/root').replace(fname, '')
 IPython.notebook.kernel.execute("theNoteBookDir = '" + fpath + "'" );
 ```
 
@@ -12,14 +13,6 @@ IPython.notebook.kernel.execute("theNoteBookDir = '" + fpath + "'" );
 ```source
 import os
 os.chdir(theNoteBookDir)
-```
-
-* 위처럼 해도 동작은 하나 의미적으로 정확한 코드는 사실 다음과 같다.
-```source
-%%javascript
-var fname = document.body.attributes['data-notebook-name'].value
-var fpath = document.body.attributes['data-notebook-path'].value.replace(/^local/, '/root').replace(fname, '')
-IPython.notebook.kernel.execute("theNoteBookDir = '" + fpath + "'" );
 ```
 
 ===
