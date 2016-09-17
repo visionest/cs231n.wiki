@@ -1,0 +1,15 @@
+### 노트북 파일 경로를 현재 작업 디렉토리로 하기.
+
+#### 별도의 셀에 아래 코드를 추가한다.
+```source
+%%javascript
+var fname = document.body.attributes['data-notebook-name'].value
+var fpath = document.body.attributes['data-notebook-path'].value.replace(/^local/, '/root').replace(fname, '')
+IPython.notebook.kernel.execute("theNoteBookDir = '" + fpath + "'" );
+```
+
+#### 그 바로 아래 셀에 아래 코드를 추가한다.
+```source
+import sys
+os.chdir(theNoteBookDir)
+```
